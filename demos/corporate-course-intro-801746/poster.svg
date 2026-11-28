@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Northline Learning — estudo conceitual</title>
+  <desc id="desc">Cartela grafite com monograma geométrico âmbar e título Northline Learning.</desc>
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#c7a36b" stop-opacity=".24"/><stop offset="1" stop-color="#101923" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#d2dce1" stroke-opacity=".08"/></pattern>
+  </defs>
+  <path fill="#101923" d="M0 0h1280v720H0z"/><path fill="url(#glow)" d="M0 0h1280v720H0z"/><path fill="url(#grid)" d="M0 0h1280v720H0z"/>
+  <path d="M70 64h1140v592H70z" fill="none" stroke="#d3dce0" stroke-opacity=".15"/>
+  <g fill="none" stroke="#c7a36b" stroke-width="3"><circle cx="640" cy="315" r="90"/><circle cx="640" cy="315" r="76" stroke-opacity=".28"/><path d="M610 340v-50l60 50v-50"/></g>
+  <text x="640" y="462" text-anchor="middle" fill="#f1eee8" font-family="Arial,sans-serif" font-size="29" font-weight="700" letter-spacing="6">NORTHLINE</text>
+  <text x="640" y="500" text-anchor="middle" fill="#c7a36b" font-family="Arial,sans-serif" font-size="14" letter-spacing="5">LEARNING STUDIO</text>
+  <text x="96" y="105" fill="#b7c1c5" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">LEARNING / OPENING 01</text>
+  <text x="1184" y="625" text-anchor="end" fill="#b7c1c5" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">CONCEITO FICTÍCIO · 2026</text>
+</svg>
