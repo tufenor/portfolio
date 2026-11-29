@@ -7,7 +7,7 @@
   <meta name="description" content="Laboratório conceitual para reproduzir estados de um chat web, observar falhas e validar uma correção sem alterar o restante da página.">
   <title>Relay Lab — diagnóstico de chat web</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=dda76cc" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -78,12 +78,12 @@
               <button class="state-option" type="button" data-connection="offline" aria-pressed="false"><span class="state-dot offline-dot"></span><span><b>Desconectada</b><small>envio bloqueado</small></span><span class="radio-mark"></span></button>
             </div>
             <div class="panel-divider"></div>
-            <div class="checklist-title"><span>VERIFICAÇÕES</span><span id="check-count">0 / 4</span></div>
+            <div class="checklist-title"><span>VERIFICAÇÕES</span><span id="check-count">2 / 4</span></div>
             <ul class="checklist" id="checklist">
-              <li><span class="check-icon">○</span><span>Estado de conexão visível</span></li>
+              <li class="done"><span class="check-icon">✓</span><span>Estado de conexão visível</span></li>
               <li><span class="check-icon">○</span><span>Composição do campo funciona</span></li>
               <li><span class="check-icon">○</span><span>Falha explica como retomar</span></li>
-              <li><span class="check-icon">○</span><span>Layout permanece utilizável</span></li>
+              <li class="done"><span class="check-icon">✓</span><span>Layout permanece utilizável</span></li>
             </ul>
             <button class="reset-button" id="reset-lab" type="button"><span aria-hidden="true">↻</span> Reiniciar cenário</button>
           </aside>
