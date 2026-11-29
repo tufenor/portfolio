@@ -26,3 +26,4 @@ Publicado com GitHub Pages a partir da raiz do branch `main`.
 - `demos/static-site-backup-inspector-801636/` — inspetor Python sem dependências, com cenários fictícios; demo no Pages HTTP 200.
 
 - `demos/benidorm-post-concept/` — concepto editorial bilingüe, noticias ficticias, búsqueda/filtros y editor local sin backend ni envío de datos.
+- `demos/initiative-launchpad-0bigs549/` — product-pilot workspace concept with fictional data, local editing, and a clickable booking-flow preview; no backend or live integrations.

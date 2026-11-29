@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b25">
+  <meta name="description" content="Protótipo conceitual de um espaço de trabalho para recortar, prototipar e validar uma iniciativa de produto. Dados fictícios, sem backend.">
+  <title>Launchpad — laboratório de produto | conceito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-ribbon"><span>PROTÓTIPO CONCEITUAL · DADOS FICTÍCIOS · SALVO LOCALMENTE</span><a href="https://github.com/tufenor/portfolio/tree/main/demos/initiative-launchpad-0bigs549">Código ↗</a></div>
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#top" aria-label="Launchpad, início"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 27.5 27H4.5L16 3.5Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M11.5 20h9M16 12v12" stroke="currentColor" stroke-width="2.3"/></svg></span><span>launchpad<small>PRODUCT STUDIO</small></span></a>
+      <div class="workspace"><span class="workspace-mark">N</span><span><strong>Northstar Lab</strong><small>Workspace de demonstração</small></span><span class="workspace-chevron">⌄</span></div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <span class="nav-label">WORKSPACE</span>
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Visão geral</a>
+        <a class="nav-link" href="#initiatives"><span class="nav-icon">◇</span> Iniciativas <span class="nav-count" id="initiative-count">03</span></a>
+        <a class="nav-link" href="#workflow"><span class="nav-icon">◷</span> Ciclo de validação</a>
+        <a class="nav-link" href="#decision-log"><span class="nav-icon">⌁</span> Registro de decisões</a>
+        <span class="nav-label nav-label-spaced">ORGANIZAÇÃO</span>
+        <a class="nav-link" href="#principles"><span class="nav-icon">✳</span> Princípios do piloto</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="team-avatars" aria-label="Equipe fictícia"><span>AM</span><span>JL</span><span>+2</span></div><div><strong>Equipe de produto</strong><small>Exemplo local · 4 pessoas</small></div><button class="more-button" aria-label="Mais opções">···</button></div>
+    </aside>
+
+    <div class="main-column" id="top">
+      <header class="topbar"><button class="mobile-menu" id="menu-toggle" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span></button><div class="breadcrumbs">Workspace <span>/</span> <strong>Visão geral</strong></div><div class="top-actions"><span class="cycle-pill"><i></i> PILOTO · CICLO 01</span><button class="icon-button" id="help-button" aria-label="Informações da demonstração">?</button><span class="avatar">GM</span></div></header>
+
+      <main>
+        <section class="intro" id="overview"><div><div class="eyebrow"><span class="eyebrow-line"></span> DO PROBLEMA AO PRIMEIRO TESTE</div><h1>Avance uma ideia.<br><em>Aprenda no caminho.</em></h1><p class="intro-copy">Um espaço de trabalho para recortar iniciativas, construir protótipos e registrar o que o próximo ciclo precisa provar.</p></div><button class="primary-button" id="new-initiative"><span>＋</span> Nova iniciativa</button></section>
+
+        <section class="stats-row" aria-label="Resumo ilustrativo"><article class="stat-card"><span>INICIATIVAS NO EXEMPLO</span><strong id="stat-initiatives">03</strong><small>Dados demonstrativos</small></article><article class="stat-card"><span>EM VALIDAÇÃO</span><strong>01</strong><small>Fluxo de agendamento</small></article><article class="stat-card"><span>DECISÃO SEGUINTE</span><strong>01</strong><small>Prova antes de ampliar</small></article><article class="stat-card stat-highlight"><span>PRÓXIMO MARCO</span><strong>Protótipo navegável</strong><small>Escopo reduzido · ciclo atual</small></article></section>
+
+        <section class="work-grid" id="initiatives">
+          <article class="panel initiative-panel"><div class="panel-head"><div><span class="section-label">NA MESA AGORA</span><h2>Iniciativa em foco</h2></div><button class="quiet-button" id="all-initiatives">Ver todas <span>→</span></button></div>
+            <div class="focus-card"><div class="focus-top"><span class="status-tag"><i></i> PROTÓTIPO</span><span class="focus-id">Nº 01 · EXEMPLO</span></div><h3 id="focus-title">Agendamento sem troca de mensagens</h3><p id="focus-problem">Pessoas abandonam o pedido quando precisam esperar uma confirmação manual de horário.</p><div class="owner-row"><div class="owner-avatar">AM</div><div><strong>Ana Martins</strong><small>Responsável pelo experimento</small></div><button class="focus-menu" aria-label="Editar iniciativa" id="edit-focus">···</button></div>
+              <div class="scope-strip"><div><span>USUÁRIO</span><strong id="focus-user">Cliente de serviço local</strong></div><div><span>RECORTE</span><strong id="focus-scope">Escolher horário e confirmar pedido</strong></div><div><span>FORA DO RECORTE</span><strong>Pagamentos e integrações</strong></div></div>
+              <div class="progress-wrap"><div class="progress-title"><strong>Marcos do primeiro ciclo</strong><span><b>3</b> de 5</span></div><div class="progress-track"><span style="width:60%"></span></div><div class="milestone-list"><span class="done"><i>✓</i> Problema e usuário</span><span class="done"><i>✓</i> Fluxo principal</span><span class="done"><i>✓</i> Demo navegável</span><span><i>4</i> Conversa de validação</span><span><i>5</i> Próxima decisão</span></div></div>
+              <div class="focus-actions"><button class="secondary-button" id="open-preview">Abrir protótipo <span>↗</span></button><button class="primary-button small-primary" id="log-decision">Registrar próxima decisão <span>→</span></button></div>
+            </div>
+          </article>
+
+          <aside class="panel cycle-panel" id="workflow"><div class="panel-head"><div><span class="section-label">CICLO DE 30 DIAS</span><h2>Pequenos passos, prova visível</h2></div><button class="round-action" id="cycle-info" aria-label="Informações sobre o ciclo">i</button></div>
+            <div class="cycle-track"><div class="cycle-step completed"><span class="step-mark">✓</span><div><strong>Recortar</strong><small>Um usuário. Um problema.</small></div><time>SEM 01</time></div><div class="cycle-step completed"><span class="step-mark">✓</span><div><strong>Prototipar</strong><small>Menor fluxo que ensina.</small></div><time>SEM 02</time></div><div class="cycle-step current"><span class="step-mark"><i></i></span><div><strong>Validar</strong><small>Observar uma tarefa real.</small></div><time>SEM 03</time></div><div class="cycle-step"><span class="step-mark">4</span><div><strong>Decidir</strong><small>Continuar, mudar ou parar.</small></div><time>SEM 04</time></div></div>
+            <div class="cycle-note"><span class="note-icon">↳</span><div><strong>O ciclo não é o produto.</strong><p>Uma demonstração navegável ajuda a conversar. Produção começa depois de validar regras, dados e integrações.</p></div></div>
+            <div class="decision-card"><span>PERGUNTA DO PRÓXIMO TESTE</span><p>Uma pessoa consegue pedir um horário sem ajuda?</p><button id="open-test">Ver roteiro de teste <span>→</span></button></div>
+          </aside>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel initiatives-list"><div class="panel-head"><div><span class="section-label">PORTFÓLIO DO WORKSPACE</span><h2>Outras iniciativas</h2></div><button class="quiet-button" id="sort-initiatives">Mais recentes <span>⌄</span></button></div><div class="initiative-rows" id="initiative-rows">
+              <button class="initiative-row" data-id="02"><span class="row-symbol symbol-coral">◌</span><span class="row-main"><strong>Central de respostas recorrentes</strong><small>Suporte interno · recorte em descoberta</small></span><span class="row-status status-discovery">DESCOBERTA</span><span class="row-date">ontem <b>→</b></span></button>
+              <button class="initiative-row" data-id="03"><span class="row-symbol symbol-blue">⌁</span><span class="row-main"><strong>Resumo de operação em um só lugar</strong><small>Operações · validação de necessidade</small></span><span class="row-status status-review">VALIDAÇÃO</span><span class="row-date">há 3 dias <b>→</b></span></button>
+            </div><div class="list-footnote"><span class="tiny-dot"></span> Exemplos fictícios — altere os nomes pelo editor local</div></article>
+
+          <article class="panel decision-log" id="decision-log"><div class="panel-head"><div><span class="section-label">APRENDIZADOS</span><h2>Registro de decisões</h2></div><button class="quiet-button" id="add-note">＋ Anotar</button></div><div class="log-entry"><div class="log-marker marker-green">↗</div><div><span class="log-date">CICLO 01 · DECISÃO DE EXEMPLO</span><strong>Manter o escopo no fluxo de confirmação</strong><p>Sem painel, pagamento ou integração até validar se o fluxo resolve a dúvida principal.</p></div></div><div class="log-entry"><div class="log-marker marker-amber">?</div><div><span class="log-date">PRÓXIMA PROVA</span><strong>Qual informação precisa aparecer antes de confirmar?</strong><p>Registrar respostas e ajustar a próxima versão do protótipo.</p></div></div></article>
+        </section>
+
+        <section class="prototype-panel" id="prototype"><div class="prototype-copy"><span class="section-label">PRÉVIA CLICÁVEL · SEM SERVIDOR</span><h2>O que a pessoa verá</h2><p>Uma tela pequena o suficiente para receber comentários úteis antes de virar um produto completo.</p><div class="preview-controls"><button class="device-button active" data-device="desktop">▱ <span>Desktop</span></button><button class="device-button" data-device="mobile">▯ <span>Celular</span></button></div><span class="prototype-disclaimer">Interações são simuladas neste navegador.</span></div><div class="preview-stage"><div class="mock-app" id="mock-app"><div class="mock-header"><span class="mock-logo">casa<span>clara</span></span><span class="mock-step">PEDIDO · 1 DE 2</span></div><div class="mock-body"><span class="mock-eyebrow">ESCOLHA O MELHOR HORÁRIO</span><h3>Uma visita, no seu tempo.</h3><p>Veja os horários de exemplo e escolha quando prefere.</p><div class="day-picker"><button class="day-option active">HOJE <strong>29</strong></button><button class="day-option">AMANHÃ <strong>30</strong></button><button class="day-option">SEG <strong>02</strong></button></div><div class="time-options"><button class="time-option active">10:30</button><button class="time-option">13:00</button><button class="time-option">16:30</button></div><button class="confirm-slot" id="confirm-slot">Continuar <span>→</span></button><small class="mock-foot">Exemplo fictício · nenhuma visita será marcada</small></div></div></div></section>
+
+        <section class="principles" id="principles"><span class="section-label">COMO O PILOTO EVITA DESPERDÍCIO</span><div class="principle-grid"><article><span>01</span><strong>Uma iniciativa por vez</strong><p>Recorte claro antes de abrir novas frentes.</p></article><article><span>02</span><strong>Demonstração ≠ produção</strong><p>Identifique o que está simulado e o que precisa de infraestrutura.</p></article><article><span>03</span><strong>Decisão registrada</strong><p>O próximo passo responde à evidência coletada.</p></article></div></section>
+      </main>
+      <footer class="page-footer"><span>Launchpad · conceito de laboratório de produto</span><span>Demo estática · sem integrações · <a href="https://github.com/tufenor/portfolio/tree/main/demos/initiative-launchpad-0bigs549">código aberto no portfólio</a></span></footer>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="initiative-dialog"><form id="initiative-form"><div class="dialog-head"><div><span class="section-label">NOVO EXPERIMENTO</span><h2>Recorte uma iniciativa</h2></div><button class="dialog-close" type="button" aria-label="Fechar">×</button></div><p>Este formulário cria apenas um card local para demonstrar o fluxo.</p><label>Nome curto<input name="name" maxlength="65" placeholder="Ex.: reduzir espera no atendimento" required></label><label>Quem sente o problema?<input name="user" maxlength="70" placeholder="Ex.: clientes que pedem por telefone" required></label><label>Qual primeiro fluxo pode ser demonstrado?<textarea name="scope" rows="3" maxlength="180" placeholder="Ex.: escolher uma opção, revisar e confirmar" required></textarea></label><div class="dialog-actions"><button type="button" class="secondary-button cancel-dialog">Cancelar</button><button type="submit" class="primary-button">Adicionar ao exemplo</button></div><span class="dialog-feedback" id="initiative-feedback" aria-live="polite"></span></form></dialog>
+  <dialog class="dialog" id="brief-dialog"><form method="dialog"><div class="dialog-head"><div><span class="section-label">ROTEIRO DE VALIDAÇÃO · EXEMPLO</span><h2 id="brief-title">Uma tarefa, sem ajuda</h2></div><button class="dialog-close" value="cancel" aria-label="Fechar">×</button></div><ol class="test-steps"><li>Peça à pessoa para escolher uma data e um horário sem orientar a navegação.</li><li>Observe onde hesita e o que pergunta antes de continuar.</li><li>Depois, pergunte o que ela esperava que acontecesse ao confirmar.</li></ol><p class="dialog-note">Não capture dados pessoais. Este roteiro é um exemplo, não uma pesquisa já realizada.</p><button class="primary-button dialog-done" value="cancel">Entendi</button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
