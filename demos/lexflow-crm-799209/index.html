@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="Estudo conceitual de CRM jurídico responsivo, com dados fictícios e edição local no navegador.">
+  <title>Lexflow — CRM jurídico | Demonstração conceitual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-ribbon"><span class="pulse"></span> ESTUDO DE INTERFACE · DADOS FICTÍCIOS · SALVO SOMENTE NESTE NAVEGADOR <a href="https://github.com/tufenor/portfolio/tree/main/demos/lexflow-crm-799209" target="_blank" rel="noreferrer">ver código ↗</a></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#top" aria-label="Lexflow início"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h10a8 8 0 0 1 8 8v1h-5v-1a3 3 0 0 0-3-3h-5v12h6v5H8V5Z" fill="currentColor"/><path d="M22 19h5v9h-5z" fill="currentColor"/></svg></span><span>lexflow<small>LEGAL WORKSPACE</small></span></a>
+      <div class="workspace-switch"><span class="workspace-avatar">L</span><span><strong>Lex & Co.</strong><small>Plano de demonstração</small></span><span class="chevron">⌄</span></div>
+      <nav class="side-nav" aria-label="Menu principal">
+        <p class="nav-label">ESCRITÓRIO</p>
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Visão geral</a>
+        <a class="nav-link" href="#cases"><span class="nav-icon">▤</span> Atendimentos <span class="nav-count" id="nav-count">06</span></a>
+        <a class="nav-link" href="#agenda"><span class="nav-icon">◷</span> Agenda <span class="nav-dot"></span></a>
+        <a class="nav-link" href="#clients"><span class="nav-icon">♙</span> Clientes</a>
+        <p class="nav-label second-label">ACOMPANHAMENTO</p>
+        <a class="nav-link" href="#reports"><span class="nav-icon">▥</span> Relatórios</a>
+        <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span> Preferências</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">✦</span><div><strong>Privacidade por padrão</strong><p>Dados de clientes não aparecem nesta demo.</p></div></div>
+        <button class="profile-button" type="button"><span class="profile-avatar">LM</span><span><strong>Larissa Mendes</strong><small>Administradora</small></span><span class="chevron">···</span></button>
+      </div>
+    </aside>
+    <main class="main-content" id="top">
+      <header class="topbar"><button class="mobile-menu" id="menu-toggle" aria-label="Abrir menu">☰</button><div class="breadcrumb">Lex & Co. <span>/</span> <strong>Visão geral</strong></div><div class="top-actions"><button class="icon-button" aria-label="Notificações">♧<i></i></button><span class="top-divider"></span><button class="help-link" type="button">Ajuda <span>↗</span></button><span class="profile-avatar small">LM</span></div></header>
+      <section class="page-wrap" id="overview">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="status-dot"></span> SÁBADO, 28 DE NOVEMBRO</div><h1>Bom dia, Larissa <span class="wave">✳</span></h1><p class="lead">Acompanhe os casos e os próximos passos do escritório.</p></div><button class="primary-button" id="new-case"><span>＋</span> Novo atendimento</button></div>
+        <div class="summary-grid" id="reports">
+          <article class="summary-card"><div class="summary-top"><span>Casos ativos</span><span class="summary-icon forest">▤</span></div><div class="summary-value"><strong id="active-count">24</strong><span class="trend up">↗ 12%</span></div><p>em acompanhamento</p><div class="sparkline forest-line"><svg viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C15 27 15 23 31 25 S49 28 61 17 78 21 91 15 108 18 121 9 137 13 150 6 165 9 180 2"/></svg></div></article>
+          <article class="summary-card"><div class="summary-top"><span>Novos este mês</span><span class="summary-icon sand">＋</span></div><div class="summary-value"><strong id="new-count">08</strong><span class="trend up">↗ 3</span></div><p>desde o início do mês</p><div class="sparkline sand-line"><svg viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27 C17 26 18 18 33 21 S47 28 63 17 82 20 96 12 111 15 126 10 142 12 154 5 171 8 180 2"/></svg></div></article>
+          <article class="summary-card"><div class="summary-top"><span>Prazos próximos</span><span class="summary-icon blue">◷</span></div><div class="summary-value"><strong id="due-count">04</strong><span class="trend neutral">próximos 7 dias</span></div><p>2 exigem atenção esta semana</p><div class="due-progress"><span></span></div></article>
+          <article class="summary-card satisfaction"><div class="summary-top"><span>Visão da equipe</span><span class="summary-icon lilac">◎</span></div><div class="summary-value"><strong>92%</strong><span class="trend up">↗ 4,8%</span></div><p>tarefas atualizadas no prazo</p><div class="avatar-stack"><span>LM</span><span>PA</span><span>CR</span><span>+2</span><small>equipe alinhada</small></div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel case-panel" id="cases">
+            <div class="panel-heading"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Atendimentos recentes <span class="count-pill" id="case-total">06</span></h2></div><a class="text-link" href="#cases">Ver todos <span>→</span></a></div>
+            <div class="table-tools"><label class="search-box"><span>⌕</span><input type="search" id="case-search" placeholder="Buscar atendimento" autocomplete="off"></label><button class="filter-button" id="filter-status">Todos os status <span>⌄</span></button><button class="filter-icon" aria-label="Mais filtros">☷</button></div>
+            <div class="case-table-wrap"><table class="case-table"><thead><tr><th>CLIENTE / ASSUNTO</th><th>ÁREA</th><th>RESPONSÁVEL</th><th>STATUS</th><th>PRÓXIMO PRAZO</th><th></th></tr></thead><tbody id="case-rows"></tbody></table></div>
+            <div class="mobile-case-list" id="mobile-case-list"></div>
+            <div class="table-footer"><span id="visible-count">Mostrando 6 de 24 atendimentos</span><button type="button" class="pagination-button">Carregar mais <span>↓</span></button></div>
+          </section>
+          <aside class="right-column">
+            <section class="panel agenda-panel" id="agenda"><div class="panel-heading"><div><div class="eyebrow">HOJE · 28 NOV</div><h2>Agenda</h2></div><button class="more-button" aria-label="Opções da agenda">···</button></div><div class="agenda-day"><span>SÁB</span><strong>28</strong><small>NOV</small></div><div class="agenda-timeline"><article class="agenda-item"><span class="time">09:30</span><i class="timeline-mark green-mark"></i><div><strong>Revisão de documentos</strong><p>Contrato de locação comercial</p><div class="agenda-person"><span>LM</span> Larissa Mendes</div></div></article><article class="agenda-item"><span class="time">11:00</span><i class="timeline-mark amber-mark"></i><div><strong>Retorno ao cliente</strong><p>Acompanhamento trabalhista</p><div class="agenda-person"><span>PA</span> Pedro Alves</div></div></article><article class="agenda-item"><span class="time">14:30</span><i class="timeline-mark blue-mark"></i><div><strong>Prazo processual</strong><p>Protocolo de manifestação</p><div class="agenda-person"><span>CR</span> Camila Rocha</div></div></article></div><button class="agenda-footer" type="button">Abrir calendário <span>→</span></button></section>
+            <section class="panel activity-panel" id="clients"><div class="panel-heading"><div><div class="eyebrow">ATUALIZAÇÕES</div><h2>Atividade recente</h2></div><button class="more-button" aria-label="Opções de atividade">···</button></div><div class="activity-list"><article><span class="activity-avatar green-ava">PA</span><p><strong>Pedro Alves</strong> atualizou o caso <b>Contrato Aurora</b><small>Há 18 minutos</small></p></article><article><span class="activity-avatar amber-ava">CR</span><p><strong>Camila Rocha</strong> adicionou uma tarefa em <b>Residencial Ipê</b><small>Há 1 hora</small></p></article><article><span class="activity-avatar blue-ava">LM</span><p><strong>Larissa Mendes</strong> concluiu revisão de documentos<small>Há 3 horas</small></p></article></div><button class="activity-footer" type="button">Ver registro completo <span>→</span></button></section>
+            <section class="tip-card" id="settings"><div class="tip-icon">✦</div><div><span class="eyebrow">DICA DE ORGANIZAÇÃO</span><p>Defina o próximo passo de cada atendimento para manter a equipe alinhada.</p><a href="#cases">Ver atendimentos →</a></div><button aria-label="Fechar dica" id="dismiss-tip">×</button></section>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>LEXFLOW · DEMO CONCEITUAL PARA PORTFÓLIO</span><span>Sem backend · dados de exemplo · formulário e edição locais</span></footer>
+      </section>
+    </main>
+  </div>
+  <dialog id="case-dialog" class="case-dialog"><form method="dialog" id="case-form"><div class="dialog-top"><div><div class="eyebrow">NOVO REGISTRO</div><h2>Novo atendimento</h2></div><button class="dialog-close" value="cancel" aria-label="Fechar">×</button></div><p class="dialog-intro">Adicione um registro de demonstração. Ele ficará salvo somente neste navegador.</p><label>Nome fictício do cliente<input required name="client" maxlength="48" placeholder="Ex.: Marina Costa"></label><label>Assunto<input required name="matter" maxlength="72" placeholder="Ex.: Revisão de contrato"></label><div class="form-row"><label>Área<select name="area"><option>Contratos</option><option>Trabalhista</option><option>Imobiliário</option><option>Família</option><option>Empresarial</option></select></label><label>Próximo prazo<input name="due" type="date"></label></div><div class="dialog-actions"><button class="secondary-button" value="cancel">Cancelar</button><button class="primary-button" value="default" id="save-case">Adicionar atendimento</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
