@@ -8,7 +8,7 @@ Abra `index.html` num navegador moderno. O processamento usa Canvas; a criação
 
 ## CLI local opcional
 
-O script `standardize.py` percorre imagens em uma pasta, corrige orientação EXIF, encaixa cada item num quadro quadrado sem deformar e escreve cópias PNG numa pasta de saída preservando a estrutura relativa. Requer Python 3.10+ e Pillow (`python -m pip install Pillow`).
+O script `standardize.py` percorre imagens em uma pasta (inclusive subpastas), corrige orientação EXIF, encaixa cada item num quadro quadrado sem deformar e escreve cópias PNG numa pasta de saída preservando a estrutura relativa. Processa uma imagem por vez e grava um manifesto CSV. Use-o para pastas maiores que o limite de 40 imagens por lote da interface do navegador. Requer Python 3.10+ e Pillow (`python -m pip install Pillow`).
 
 ```powershell
 python standardize.py ./entrada ./saida --size 2048 --padding 12 --background FFFFFF
