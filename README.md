@@ -24,3 +24,5 @@ Publicado com GitHub Pages a partir da raiz do branch `main`.
 
 - `demos/short-product-sales-page-801637/` — Mansa, landing fictícia de produto com editor local; demo no Pages HTTP 200.
 - `demos/static-site-backup-inspector-801636/` — inspetor Python sem dependências, com cenários fictícios; demo no Pages HTTP 200.
+
+- `demos/benidorm-post-concept/` — concepto editorial bilingüe, noticias ficticias, búsqueda/filtros y editor local sin backend ni envío de datos.
