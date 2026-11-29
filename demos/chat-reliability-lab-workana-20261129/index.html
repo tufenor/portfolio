@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c2b">
+  <meta name="description" content="Laboratório conceitual para reproduzir estados de um chat web, observar falhas e validar uma correção sem alterar o restante da página.">
+  <title>Relay Lab — diagnóstico de chat web</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Relay Lab, início">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>relay<span class="brand-light">lab</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="sandbox-badge"><span class="pulse-dot"></span> sandbox local</span>
+      <a class="top-link" href="#metodo">Como funciona <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> QA de interfaces · estudo independente</p>
+        <h1>Encontre a falha.<br><em>Corrija só o que quebrou.</em></h1>
+        <p class="hero-lede">Um laboratório pequeno para exercitar as etapas de uma correção de chat: reproduzir o estado, observar o comportamento e conferir o retorno sem mexer no restante da página.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#laboratorio">Abrir o laboratório <span aria-hidden="true">↓</span></a>
+          <span class="micro-note"><span class="tiny-check">✓</span> Dados fictícios. Nenhuma mensagem sai daqui.</span>
+        </div>
+        <div class="hero-proof" aria-label="Três etapas demonstradas">
+          <div><span>01</span><b>Reproduzir</b></div>
+          <div><span>02</span><b>Isolar</b></div>
+          <div><span>03</span><b>Validar</b></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustração de uma janela de chat e um painel de diagnóstico">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-label visual-label-top"><span class="signal-bars"><i></i><i></i><i></i></span> fluxo observado</div>
+        <div class="mini-window">
+          <div class="mini-window-bar"><span></span><span></span><span></span><b>support.example</b><small>03:42</small></div>
+          <div class="mini-page">
+            <div class="mini-page-nav"><span class="mini-logo"></span><span></span><span></span><span></span></div>
+            <div class="mini-page-copy"><i></i><i></i><i></i></div>
+            <div class="mini-chat">
+              <div class="mini-chat-head"><span class="mini-avatar">R</span><div><b>Rita · suporte</b><small><i></i> disponível</small></div><span class="dots">···</span></div>
+              <div class="mini-bubble">Olá! Como posso ajudar?</div>
+              <div class="mini-bubble mini-bubble-user">Estou com uma dúvida.</div>
+              <div class="mini-typing"><i></i><i></i><i></i></div>
+              <div class="mini-input">Escreva uma mensagem <span>↑</span></div>
+            </div>
+          </div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="signal-card"><span class="signal-icon">⌁</span><div><b>Estado simulado</b><small>amostra local</small></div><strong>OK</strong></div>
+        <div class="visual-label visual-label-bottom"><span class="crosshair">＋</span> preservar a interface atual</div>
+      </div>
+    </section>
+
+    <section class="workbench-section" id="laboratorio">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> ambiente interativo</p><h2>Veja cada estado do chat.</h2></div>
+          <p>Alterne a conexão, envie mensagens fictícias e observe a lista de eventos. A simulação roda apenas neste navegador.</p>
+        </div>
+        <div class="workbench">
+          <aside class="control-panel" aria-label="Controles de simulação">
+            <div class="panel-heading"><span class="panel-kicker">PAINEL DE TESTE</span><span class="panel-code">RL / 01</span></div>
+            <h3>Condição da conexão</h3>
+            <p class="panel-desc">Mude o estado para conferir a reação da interface.</p>
+            <div class="state-options" role="group" aria-label="Selecionar estado da conexão">
+              <button class="state-option is-selected" type="button" data-connection="online" aria-pressed="true"><span class="state-dot online-dot"></span><span><b>Conectada</b><small>envio normal</small></span><span class="radio-mark"></span></button>
+              <button class="state-option" type="button" data-connection="slow" aria-pressed="false"><span class="state-dot slow-dot"></span><span><b>Instável</b><small>resposta atrasada</small></span><span class="radio-mark"></span></button>
+              <button class="state-option" type="button" data-connection="offline" aria-pressed="false"><span class="state-dot offline-dot"></span><span><b>Desconectada</b><small>envio bloqueado</small></span><span class="radio-mark"></span></button>
+            </div>
+            <div class="panel-divider"></div>
+            <div class="checklist-title"><span>VERIFICAÇÕES</span><span id="check-count">0 / 4</span></div>
+            <ul class="checklist" id="checklist">
+              <li><span class="check-icon">○</span><span>Estado de conexão visível</span></li>
+              <li><span class="check-icon">○</span><span>Composição do campo funciona</span></li>
+              <li><span class="check-icon">○</span><span>Falha explica como retomar</span></li>
+              <li><span class="check-icon">○</span><span>Layout permanece utilizável</span></li>
+            </ul>
+            <button class="reset-button" id="reset-lab" type="button"><span aria-hidden="true">↻</span> Reiniciar cenário</button>
+          </aside>
+
+          <section class="chat-panel" aria-label="Prévia do chat fictício">
+            <div class="chat-topline">
+              <div class="chat-context"><span class="context-mark">N</span><div><b>Norte Studio</b><small>Atendimento de demonstração</small></div></div>
+              <div class="connection-status" id="connection-status"><span class="state-dot online-dot"></span><span>Conectada</span></div>
+            </div>
+            <div class="chat-body" id="chat-body" aria-live="polite" aria-relevant="additions text">
+              <div class="day-divider"><span>HOJE · CENÁRIO SIMULADO</span></div>
+              <div class="chat-message received"><span class="message-avatar">N</span><div class="message-content"><span class="message-name">Norte Studio <time>09:41</time></span><p>Olá! Quer ajuda com alguma informação?</p></div></div>
+              <div class="chat-message sent"><div class="message-content"><span class="message-name">Você <time>09:42</time></span><p>Quero entender como funciona o atendimento.</p><span class="message-status">Entregue <b>✓✓</b></span></div></div>
+              <div class="chat-message received"><span class="message-avatar">N</span><div class="message-content"><span class="message-name">Norte Studio <time>09:42</time></span><p>Claro. Posso explicar por aqui ou encaminhar você para uma pessoa da equipe.</p></div></div>
+            </div>
+            <div class="chat-notice" id="chat-notice" role="status" aria-live="polite"><span class="notice-symbol">✓</span><span>Mensagens de teste são locais e não são transmitidas.</span></div>
+            <form class="composer" id="composer">
+              <button class="attach-button" type="button" aria-label="Anexo desativado nesta simulação" disabled>＋</button>
+              <label class="visually-hidden" for="message-input">Escreva uma mensagem de demonstração</label>
+              <input id="message-input" type="text" maxlength="180" autocomplete="off" placeholder="Escreva uma mensagem de teste…" aria-describedby="composer-hint">
+              <span id="composer-hint" class="visually-hidden">A mensagem só aparece nesta demonstração.</span>
+              <button class="send-button" type="submit" aria-label="Enviar mensagem fictícia"><span aria-hidden="true">↑</span></button>
+            </form>
+            <div class="chat-foot"><span>SIMULAÇÃO LOCAL</span><span>sem backend <i></i> sem armazenamento</span></div>
+          </section>
+
+          <aside class="event-panel" aria-label="Registro dos eventos simulados">
+            <div class="panel-heading"><span class="panel-kicker">EVENTOS</span><span class="live-label"><i></i> ao vivo</span></div>
+            <h3>O que aconteceu</h3>
+            <p class="panel-desc">Cada ação acrescenta uma linha a este registro local.</p>
+            <ol class="event-list" id="event-list" aria-live="polite">
+              <li class="event-item"><span class="event-marker good-marker"></span><div><b>Widget carregado</b><small>Inicialização da interface</small></div><time>09:41:03</time></li>
+              <li class="event-item"><span class="event-marker good-marker"></span><div><b>Sessão criada</b><small>Identificador fictício · sessão 01</small></div><time>09:41:04</time></li>
+              <li class="event-item"><span class="event-marker info-marker"></span><div><b>Mensagem recebida</b><small>Resposta de demonstração</small></div><time>09:42:11</time></li>
+            </ol>
+            <div class="event-summary"><span class="summary-icon">⌁</span><div><b>Sem erro no cenário</b><small id="summary-text">O chat está respondendo normalmente.</small></div></div>
+            <p class="event-disclaimer">Os eventos não representam registros de um cliente nem telemetria real.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section wrap" id="metodo">
+      <div class="method-intro"><p class="eyebrow"><span class="eyebrow-line"></span> uma correção focada</p><h2>Primeiro reproduzir.<br><em>Depois tocar no código.</em></h2><p>Esta vitrine não simula o defeito de nenhum cliente. Ela demonstra uma rotina de investigação que começa pelo comportamento visível e mantém a mudança dentro do componente afetado.</p></div>
+      <div class="method-steps">
+        <article><span class="step-number">01</span><div><h3>Reproduzir</h3><p>Confirmar navegador, dispositivo, caminho e momento em que o chat falha.</p></div><span class="step-connector"></span></article>
+        <article><span class="step-number">02</span><div><h3>Isolar</h3><p>Observar console e rede, separar problema de interface, script ou serviço externo.</p></div><span class="step-connector"></span></article>
+        <article><span class="step-number">03</span><div><h3>Corrigir e conferir</h3><p>Aplicar uma alteração pequena e repetir o mesmo cenário no desktop e no celular.</p></div></article>
+      </div>
+    </section>
+
+    <section class="scope-band">
+      <div class="wrap scope-inner"><div><span class="scope-icon">↗</span><div><b>O que esta prévia prova</b><p>Uma interface interativa de chat e QA feita em HTML, CSS e JavaScript puros.</p></div></div><div><span class="scope-icon scope-icon-muted">≠</span><div><b>O que ela não prova</b><p>Não reproduz o problema real nem se conecta a um site, servidor, WhatsApp ou modelo de IA.</p></div></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>relay<span class="brand-light">lab</span></span></a><p>Estudo conceitual independente · ambiente fictício · 2026</p><a href="#top" class="back-top">Voltar ao topo ↑</a></div></footer>
+</body>
+</html>

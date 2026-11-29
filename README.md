@@ -30,3 +30,4 @@ Publicado com GitHub Pages a partir da raiz do branch `main`.
 - `demos/shopify-image-standardizer-workana/` — fictional responsive concept for local batch standardization of e-commerce images; includes a browser tool and Python CLI that preserve source images.
 - `demos/landing-suplementos-801775/` — concept landing page for a fictional supplement shop; responsive, local editor for demo-only changes, configurable WhatsApp CTA; no backend or live CMS.
 - `demos/certi-orders-concept-20261129/` — responsive concept for property-certificate requests, with a local-only form simulation and fictional request tracker; no Google Sites, Forms, Sheets, or live submission.
+- `demos/chat-reliability-lab-workana-20261129/` — responsive fictional chat QA lab with local connection states, simulated message composition, and event log; no backend, client data, or reproduction of a client bug.
