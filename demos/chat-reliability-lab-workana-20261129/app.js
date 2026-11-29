@@ -58,6 +58,9 @@
     addEvent(next === 'online' ? 'Conexão restabelecida' : next === 'slow' ? 'Latência simulada' : 'Conexão interrompida', descriptions[4], descriptions[5]);
   }
 
+  updateChecklist(0, true);
+  updateChecklist(3, true);
+
   document.querySelectorAll('[data-connection]').forEach((button) => {
     button.addEventListener('click', () => setConnection(button.dataset.connection));
   });
