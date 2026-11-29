@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Demonstração fictícia de uma interface responsiva de cadastro e gestão com operações CRUD.">
+  <title>Ateliê Norte — Gestão de estoque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Ateliê Norte, início">
+        <span class="brand-mark">N</span><span class="brand-copy"><strong>Ateliê Norte</strong><small>gestão de catálogo</small></span>
+      </a>
+      <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+      <nav class="side-nav">
+        <a class="nav-item active" href="#inicio"><span class="nav-icon">⌂</span> Visão geral</a>
+        <a class="nav-item" href="#catalogo"><span class="nav-icon">▦</span> Produtos <span class="nav-count" id="nav-count">0</span></a>
+        <a class="nav-item" href="#movimentos"><span class="nav-icon">↗</span> Movimentações</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✳</span><strong>Uma visão clara<br>do seu estoque.</strong><p>Cadastros simples, dados organizados e decisões mais rápidas.</p></div>
+        <div class="profile"><span class="avatar">AN</span><span><strong>Ateliê Norte</strong><small>conta de demonstração</small></span><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="inicio">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong>Visão geral</strong></div>
+        <div class="top-actions"><span class="live-status"><i></i> Dados neste dispositivo</span><button class="icon-button" id="reset-demo" aria-label="Restaurar dados de demonstração" title="Restaurar dados fictícios">↻</button><span class="avatar top-avatar">AN</span></div>
+      </header>
+      <div class="content">
+        <section class="page-heading">
+          <div><p class="eyebrow">SÁBADO, 29 DE NOVEMBRO DE 2026</p><h1>Visão geral</h1><p class="subheading">Acompanhe o catálogo e cuide do que precisa de atenção.</p></div>
+          <button class="button button-primary" id="add-product"><span>＋</span> Novo produto</button>
+        </section>
+
+        <section class="stat-grid" aria-label="Resumo do catálogo">
+          <article class="stat-card"><div class="stat-top"><span>Itens cadastrados</span><span class="stat-icon icon-lilac">▦</span></div><strong class="stat-value" id="stat-items">0</strong><small><span class="stat-note">no catálogo</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Estoque baixo</span><span class="stat-icon icon-amber">⌁</span></div><strong class="stat-value" id="stat-low">0</strong><small><span class="stat-note">até 6 unidades</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Valor em estoque</span><span class="stat-icon icon-green">R$</span></div><strong class="stat-value" id="stat-value">R$ 0</strong><small><span class="stat-note">com base no preço de cadastro</span></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Ativos</span><span class="stat-icon icon-blue">✓</span></div><strong class="stat-value" id="stat-active">0</strong><small><span class="stat-note">prontos para venda</span></small></article>
+        </section>
+
+        <section class="attention-banner" id="attention-banner"><div class="attention-glyph">!</div><div><strong id="attention-title">Tudo em ordem</strong><p id="attention-copy">Nenhum item está abaixo do estoque mínimo.</p></div><a href="#catalogo" class="text-link">Ver catálogo <span>→</span></a></section>
+
+        <section class="table-section" id="catalogo">
+          <div class="section-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Seus produtos</h2><p class="section-caption">Cadastre, encontre e atualize cada item em um só lugar.</p></div><button class="button button-secondary" id="export-csv">Exportar CSV <span>↓</span></button></div>
+          <div class="table-toolbar"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Buscar por nome ou código" autocomplete="off"><kbd>⌘ K</kbd></label><div class="filters"><label class="select-wrap"><span class="sr-only">Filtrar por categoria</span><select id="category-filter"><option value="all">Todas as categorias</option></select><span class="select-caret">⌄</span></label><label class="select-wrap"><span class="sr-only">Filtrar por situação de estoque</span><select id="stock-filter"><option value="all">Qualquer estoque</option><option value="low">Estoque baixo</option><option value="ok">Estoque saudável</option></select><span class="select-caret">⌄</span></label></div></div>
+          <div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>CÓDIGO</th><th>CATEGORIA</th><th>ESTOQUE</th><th>PREÇO</th><th>SITUAÇÃO</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody id="product-rows"></tbody></table>
+          <div class="empty-state" id="empty-state" hidden><span class="empty-icon">⌕</span><strong>Nenhum produto encontrado</strong><p>Ajuste os filtros ou cadastre um novo item.</p><button class="button button-secondary" id="clear-filters">Limpar filtros</button></div></div>
+          <div class="table-footer"><span id="result-count">0 produtos</span><span class="demo-note"><i></i> Demonstração com dados fictícios</span></div>
+        </section>
+
+        <section class="bottom-grid" id="movimentos">
+          <article class="activity-card"><div class="bottom-heading"><div><p class="eyebrow">RECENTES</p><h2>Movimentações</h2></div><span class="soft-badge">Hoje</span></div><div class="activity-list" id="activity-list"></div></article>
+          <article class="insight-card"><div class="insight-top"><span class="stat-icon icon-green">✦</span><span class="soft-badge">Dica do catálogo</span></div><h2>Dados organizados<br>ajudam no próximo passo.</h2><p>Mantenha códigos únicos, atualize quantidades depois de cada entrada e revise os itens parados.</p><div class="insight-rule"></div><div class="insight-foot"><span>Última atualização</span><strong id="last-updated">Agora mesmo</strong></div></article>
+        </section>
+        <footer class="page-footer"><span>Conceito independente · marca e registros fictícios</span><span>Interface demonstrativa · não representa operação de cliente</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <form id="product-form" method="dialog">
+      <div class="dialog-top"><div><p class="eyebrow">CATÁLOGO</p><h2 id="dialog-title">Novo produto</h2><p class="dialog-caption">Preencha os dados principais para organizar seu item.</p></div><button class="icon-button dialog-close" type="button" id="close-dialog" aria-label="Fechar">×</button></div>
+      <input type="hidden" id="product-id">
+      <div class="form-grid">
+        <label class="field field-full">Nome do produto<input id="product-name" required maxlength="70" placeholder="Ex.: Caneca cerâmica areia"></label>
+        <label class="field">Código<input id="product-sku" required maxlength="20" placeholder="Ex.: CER-042"></label>
+        <label class="field">Categoria<select id="product-category" required><option value="Cerâmica">Cerâmica</option><option value="Têxtil">Têxtil</option><option value="Mesa posta">Mesa posta</option><option value="Decoração">Decoração</option><option value="Outra">Outra</option></select></label>
+        <label class="field">Quantidade<input id="product-stock" required type="number" min="0" max="99999" step="1" value="12"></label>
+        <label class="field">Preço unitário (R$)<input id="product-price" required type="number" min="0" max="1000000" step="0.01" placeholder="0,00"></label>
+        <label class="field field-full">Situação<select id="product-active"><option value="active">Ativo</option><option value="paused">Pausado</option></select></label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancel-dialog">Cancelar</button><button class="button button-primary" type="submit" id="save-product">Salvar produto <span>→</span></button></div>
+      <p class="storage-note">As alterações desta prévia ficam apenas no armazenamento local do navegador.</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
