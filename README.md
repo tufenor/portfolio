@@ -13,6 +13,20 @@ A vitrine não usa scripts de terceiros ou rastreadores. A nova demo imobiliári
 
 Publicado com GitHub Pages a partir da raiz do branch `main`.
 
+## Estudos selecionados
+
+Estes são projetos conceituais independentes. Servem para mostrar decisões de interface e código; não representam entregas contratadas nem resultados de clientes.
+
+| Estudo público | O que demonstra | Limite da demonstração |
+| --- | --- | --- |
+| [Catálogo Studio](https://tufenor.github.io/portfolio/demos/catalog-flow/) | Importação local de CSV, revisão de fichas e exportação JSON. | Dados fictícios; sem integração com marketplace ou IA ativa. |
+| [Clara — revisão de documentos](https://tufenor.github.io/portfolio/demo/ocr-review-pilot.html) | Conferência humana de campos extraídos em uma interface responsiva. | Cenários simulados; sem OCR conectado nem documentos reais. |
+| [Atendea — atendimento](https://tufenor.github.io/portfolio/demos/workana-whatsapp-ai-assistant-2026-11-28/) | Fluxo de perguntas frequentes, edição e transferência para uma pessoa. | Conversa fictícia; sem conexão com WhatsApp ou modelo de IA. |
+| [Nexo Registros — pedidos](https://tufenor.github.io/portfolio/demos/certi-orders-concept-20261129/) | Formulário e acompanhamento de solicitações em uma experiência mobile. | Estado local; sem Google Sites, Forms, Sheets ou envio real. |
+| [Banner & Jones — site temporário](https://tufenor.github.io/portfolio/demos/banner-jones-construction-concept-20261128/) | Página responsiva de presença para construção e entrega de projetos. | Conteúdo ilustrativo; sem vínculo com empresa ou cliente. |
+
+Cada página pode ser aberta no navegador sem cadastro. O código está nas pastas `demo/` e `demos/` deste repositório.
+
 - `demos/prototipo-imobiliario/` — protótipo conceitual e interativo para busca de imóveis; dados fictícios, sem backend.
 - `demos/flowline-ops/` — demonstração autoral de triagem operacional com quatro cenários locais; dados fictícios, sem integrações externas.
 
